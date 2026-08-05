@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Judy ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+min-height:100vh;
+background:radial-gradient(circle,#7a0000,#300000,#120000);
+color:white;
+font-family:Poppins,sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px;
+overflow-x:hidden;
+}
+
+.container{
+max-width:1100px;
+width:100%;
+text-align:center;
+}
+
+h1{
+font-family:"Great Vibes",cursive;
+font-size:75px;
+margin-bottom:15px;
+}
+
+.subtitle{
+opacity:.85;
+margin-bottom:40px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:rgba(255,255,255,.09);
+border:1px solid rgba(255,255,255,.2);
+padding:35px 20px;
+border-radius:25px;
+cursor:pointer;
+transition:.3s;
+backdrop-filter:blur(10px);
+}
+
+.card:hover{
+transform:translateY(-8px);
+background:rgba(255,255,255,.15);
+}
+
+.card h2{
+font-size:22px;
+}
+
+.love-letter{
+margin-top:45px;
+background:#8b0000;
+padding:20px 40px;
+border-radius:40px;
+display:inline-block;
+cursor:pointer;
+font-size:20px;
+transition:.3s;
+box-shadow:0 0 20px rgba(255,0,80,.4);
+}
+
+.love-letter:hover{
+transform:scale(1.05);
+}
+
+
+.popup{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.8);
+display:none;
+justify-content:center;
+align-items:center;
+padding:20px;
+overflow:hidden;
+z-index:10;
+}
+
+
+.note{
+background:#450000;
+max-width:650px;
+width:100%;
+max-height:85vh;
+padding:35px;
+border-radius:30px;
+box-shadow:0 0 40px #ff1744;
+animation:open .4s;
+overflow-y:auto;
+}
+
+
+@keyframes open{
+from{
+transform:scale(.5);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+
+.note h2{
+font-family:"Great Vibes",cursive;
+font-size:45px;
+margin-bottom:20px;
+}
+
+.note p{
+line-height:1.8;
+font-size:17px;
+white-space:pre-line;
+}
+
+
+button{
+margin-top:25px;
+padding:12px 35px;
+border:none;
+border-radius:30px;
+background:#ff557f;
+color:white;
+cursor:pointer;
+font-size:16px;
+}
+
+
+.heart{
+position:fixed;
+bottom:-20px;
+opacity:.15;
+animation:float 10s infinite;
+}
+
+
+@keyframes float{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(-120vh);
+}
+}
+
+
+@media(max-width:600px){
+
+h1{
+font-size:55px;
+}
+
+.note{
+max-height:90vh;
+padding:25px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>To the Prettiest Woman in the World Judy ❤️</h1>
+
+<div class="subtitle">
+14 reasons why you mean so much to me ❤️
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="love-letter" onclick="openLetter()">
+💌 Love Letter
+</div>
+
+</div>
+
+
+<div class="popup" id="popup">
+
+<div class="note">
+
+<h2 id="title"></h2>
+
+<p id="text"></p>
+
+<button onclick="closePopup()">Close ❤️</button>
+
+</div>
+
+</div>
+<script>
+
+const reasons = [
+
+"your smile is honestly my favorite thing ever i dont think ull ever understand how happy it makes me every single time i see it",
+
+"i love how caring you are you always make people feel special and loved without even trying",
+
+"somehow you always make my day better even when im not having the best day talking to you always makes everything feel better",
+
+"i seriously think youre the prettiest girl ever and its not only because of how you look its because of who you are",
+
+"i love how comfortable i feel with you i can just be myself and never have to pretend to be someone else",
+
+"i love talking to you because even the smallest conversations with you are always my favorite",
+
+"i love the little things about you that you probably dont even notice the way you laugh the way you talk and the way you are",
+
+"you make me want to become a better person just by being yourself and thats something i really appreciate about you",
+
+"i love how you can make me smile without even trying sometimes one message from you is enough to make my whole day",
+
+"i love how you understand me even when i dont explain everything you somehow know what im feeling and thats something really special to me",
+
+"i love the way you make me feel loved and appreciated you always make me feel like i matter and thats something i will never forget",
+
+"i feel so lucky that i get to have someone like you in my life and i hope you always know how much you mean to me",
+
+"i love your heart your kindness and the way you treat people it shows how beautiful you are from the inside too",
+
+"the biggest reason is simply because youre you theres nobody else id rather talk to laugh with and care about i love everything about you judy ❤️"
+
+];
+
+
+const grid = document.getElementById("grid");
+
+
+reasons.forEach((reason,index)=>{
+
+let card=document.createElement("div");
+
+card.className="card";
+
+card.innerHTML=`<h2>❤️ Reason ${index+1}</h2>`;
+
+card.onclick=()=>{
+openPopup("Reason "+(index+1)+" ❤️",reason);
+};
+
+grid.appendChild(card);
+
+});
+
+
+
+const letter = `~To my love, Judy Khalil ❤️
+
+Hi 3omre 🫶 hopefully my website worked and u got this letter. I was thinking that if ur special i should do something special ❤️ so i thought about this, a website 🌐 something that no one has ever thought of doing.
+
+I feel special because no one has ever treated me like the way u treat me and ill return the favor since u deserve more than a regular kind of love ❤️ and u honestly deserve everything. I wish i could be by ur side rn 🥺 but i promise u ill try my hardest to book a flight JUST to see u ✈️
+
+The way you look and make me feel is just something no one could do except for u. Idk how uve managed to make me feel like this and thats something not even my closest friends are capable of doing. I really do hope i love u forever ❤️ and get to live my future with u and u only i dont want anyone else.
+
+Ur honestly the most amazing and beautiful and gorgeous and ughhh i can keep going forever 😭 goddamn ur soo fucking sexy and hot and you have a big and kind heart that no one other than u has. Ur my first person i will talk to if i have a problem or when im feeling down or sad because u just bring a smile on my face that no one has the capability of doing other than you hayete ❤️
+
+Ur also the most trustworthy friend and gf (ik we aint dating but let me call you my gf just for this poem ❤️) anyone could ever ask for. I honestly dont have anything to hide from u and ill always be honest with u and all that matters is that ur happy.
+
+You actually make me feel like a better person. Before u i didnt have anyone to just talk to without being judged and i will always be grateful and thankful for u ❤️ for just spawning randomly into my life and for blessing it and saving it.
+
+Ever since ive met u i have believed that ur a blessing from god and he sent u to just help me and find my Eve like how god made Adam meet Eve. And ima make sure ur my Eve ❤️
+
+Making u happy will be my only goal and u happy is basically me happy. All i want in life is u being happy and that’s whats important for me and my key to happiness and success. I really want to have u by my side when i grow up and for us to grow up get married and start a family 💍 ik we’re still young but i want u judy ❤️
+
+I will do whatever it takes for us to love eachother forever and ill do anything for u. If u ever need someone to talk to or anything im always here and i will love u forever ya 3omre ❤️
+
+~From ur lover Adam Dandashli ❤️`;
+
+
+
+function openLetter(){
+openPopup("Love Letter 💌",letter);
+}
+
+
+function openPopup(title,text){
+
+document.getElementById("popup").style.display="flex";
+
+document.getElementById("title").innerHTML=title;
+
+document.getElementById("text").innerHTML=text;
+
+document.querySelector(".note").scrollTop=0;
+
+document.body.style.overflow="hidden";
+
+}
+
+
+function closePopup(){
+
+document.getElementById("popup").style.display="none";
+
+document.body.style.overflow="auto";
+
+}
+
+
+
+for(let i=0;i<20;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.animationDelay=Math.random()*10+"s";
+
+document.body.appendChild(heart);
+
+}
+
+
+</script>
+
+</body>
+</html>
